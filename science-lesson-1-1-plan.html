@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson Plan &mdash; Starting and Stopping</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#F3F1EA; --surface:#FBFAF5; --surface-2:#FFFFFF;
+  --ink:#23252C; --ink-soft:#565A64; --ink-faint:#74777F;
+  --line:#E4DFD3; --line-soft:#EEEAE0;
+  --brand:#2E7D6B; --on-brand:#FFFFFF;
+  --warn:#8A5A00; --alert:#A8432A;
+  --shadow:0 1px 2px rgba(35,37,44,.04), 0 6px 20px rgba(35,37,44,.05);
+  --maxw:980px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+    --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#8F8D84;
+    --line:#3A392F; --line-soft:#312F27;
+    --brand:#6FC0AC; --on-brand:#0C2520;
+    --warn:#D6A94F; --alert:#E08A70;
+    --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+  --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#8F8D84;
+  --line:#3A392F; --line-soft:#312F27;
+  --brand:#6FC0AC; --on-brand:#0C2520;
+  --warn:#D6A94F; --alert:#E08A70;
+  --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--ground); color:var(--ink); font-family:"Public Sans",system-ui,sans-serif; font-size:16px; line-height:1.55;}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:clamp(1.4rem,4vw,3.2rem) clamp(1.1rem,4vw,2rem) 4rem;}
+h1,h2,h3,h4{font-family:"Fraunces","Georgia",serif; font-weight:500; text-wrap:balance; margin:0;}
+a{color:var(--brand); text-decoration:none;}
+a:hover{text-decoration:underline; text-underline-offset:3px;}
+:focus-visible{outline:2px solid var(--brand); outline-offset:2px; border-radius:4px;}
+
+.back{font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.06em; margin-bottom:1.2rem; display:inline-block;}
+.mast{border-bottom:1px solid var(--line); padding-bottom:1.4rem; margin-bottom:1.6rem;}
+.mast .kicker{display:flex; align-items:center; gap:.6rem; color:var(--brand); font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase;}
+.mast .kicker .dot{width:6px; height:6px; border-radius:50%; background:var(--brand);}
+.mast h1{font-size:clamp(2rem,5.5vw,3.1rem); line-height:1.04; margin:.45rem 0 .25rem; letter-spacing:-.01em;}
+.mast .sub{font-size:1.02rem; color:var(--ink-soft); max-width:64ch;}
+.mast .meta{display:flex; flex-wrap:wrap; gap:.5rem .9rem; margin-top:1rem; font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-faint);}
+.mast .meta b{color:var(--ink-soft); font-weight:500;}
+
+section{margin-bottom:2.4rem;}
+.shead{display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:1rem; padding-bottom:.55rem; border-bottom:1px solid var(--line);}
+.shead h2{font-size:1.5rem;}
+.shead .cap{color:var(--ink-faint); font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;}
+
+.glance{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:.7rem;}
+.g{background:var(--surface-2); border:1px solid var(--line); border-radius:13px; padding:.85rem 1rem;}
+.g .k{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.11em; text-transform:uppercase; color:var(--ink-faint); display:block; margin-bottom:.25rem;}
+.g .v{font-size:.98rem; font-weight:500; line-height:1.4;}
+
+.seq{border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow); background:var(--surface-2);}
+.step{display:flex; gap:1rem; padding:.95rem 1.15rem; border-bottom:1px solid var(--line-soft);}
+.step:last-child{border-bottom:none;}
+.step .t{flex:none; width:4.6rem; font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--brand); font-weight:500; padding-top:.2rem;}
+.step .b{flex:1; min-width:0;}
+.step .b h4{font-family:"Public Sans",sans-serif; font-weight:600; font-size:.98rem; margin-bottom:.2rem;}
+.step .b p{margin:0; font-size:.9rem; color:var(--ink-soft);}
+.step .b .say{display:block; margin-top:.35rem; padding-left:.7rem; border-left:2px solid var(--line); font-style:italic; color:var(--ink);}
+.step.release{background:color-mix(in srgb,var(--brand) 9%,var(--surface-2));}
+
+table.d{width:100%; border-collapse:collapse; font-size:.92rem; margin-top:.3rem;}
+table.d th, table.d td{border:1px solid var(--line); padding:.45rem .7rem; text-align:left;}
+table.d th{background:var(--surface); font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-faint); font-weight:500;}
+table.d td.n{text-align:right; font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums;}
+.tablewrap{overflow-x:auto;}
+
+.box{border:1px solid var(--line); border-radius:13px; padding:.9rem 1.1rem; background:var(--surface-2); margin-bottom:.7rem;}
+.box.warn{background:color-mix(in srgb,var(--warn) 11%,var(--surface)); border-color:color-mix(in srgb,var(--warn) 35%,transparent);}
+.box.alert{background:color-mix(in srgb,var(--alert) 10%,var(--surface)); border-color:color-mix(in srgb,var(--alert) 32%,transparent);}
+.box .lbl{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); display:block; margin-bottom:.3rem;}
+.box.warn .lbl{color:var(--warn);} .box.alert .lbl{color:var(--alert);}
+.box p{margin:0; font-size:.92rem; color:var(--ink-soft);} .box p b{color:var(--ink);}
+ul.tight{margin:.35rem 0 0; padding-left:1.15rem; font-size:.92rem; color:var(--ink-soft);}
+ul.tight li{margin-bottom:.3rem;} ul.tight li b{color:var(--ink);}
+
+.misc{display:grid; grid-template-columns:1fr 1fr; gap:.7rem;}
+.misc .m{border:1px solid var(--line); border-radius:13px; padding:.85rem 1rem; background:var(--surface-2);}
+.misc .m .n{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint);}
+.misc .m p{margin:.25rem 0 0; font-size:.9rem; color:var(--ink-soft);}
+.misc .m .fix{margin-top:.4rem; font-size:.88rem; color:var(--ink);}
+.misc .m .fix b{color:var(--brand);}
+
+.src{font-size:.86rem; color:var(--ink-faint); line-height:1.6;}
+.foot{margin-top:2.4rem; padding-top:1rem; border-top:1px solid var(--line); font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--ink-faint);}
+
+@media (max-width:640px){ .misc{grid-template-columns:1fr;} .step{flex-direction:column; gap:.3rem;} .step .t{width:auto;} }
+@media print{
+  body{background:#fff; color:#000; font-size:11pt;}
+  .wrap{max-width:none; padding:0;}
+  .back, .foot{display:none;}
+  section{break-inside:auto; margin-bottom:1.1rem;}
+  .shead{break-after:avoid;}
+  .step, .box, .g, .misc .m, table.d tr, ul.tight li{break-inside:avoid;}
+  .seq, .box, .g, .misc .m{box-shadow:none;}
+  @page{size:letter portrait; margin:.55in;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="grade4-science.html">&larr; Science</a>
+
+  <header class="mast">
+    <div class="kicker"><span class="dot"></span> Lesson plan &middot; Quarter 1 &middot; Unit 1</div>
+    <h1>1.1 Starting and Stopping</h1>
+    <p class="sub">A short teacher-led start each day, then <b>four</b> controlled tests on the lab site
+    across <b>three science sessions</b> &mdash; a test every day. Two or three scored questions follow
+    each thing taught, on all three days. Day 3 ends with each student building
+    an explanation of that student&rsquo;s own data by picking a claim, the evidence and the reasoning.
+    The science is grade level; the delivery is pitched at this class.</p>
+    <div class="meta">
+      <span><b>NGSS</b> 4-PS3-1</span>
+      <span><b>Unit</b> Motion: Car Crashes</span>
+      <span><b>Sessions</b> 3 of the 8 allotted</span>
+      <span><b>Source</b> Q1 Science Unit Plan, SY 2025&ndash;2026</span>
+      <span><b>Matches the site as of</b> 10/11/2026</span>
+    </div>
+  </header>
+
+  <div class="box">
+    <span class="lbl">Where this comes from</span>
+    <p>All five district Q1 Science files have been read: the Scope &amp; Sequence, the Unit Plan, the
+    33-slide Q1 slide deck, the Intellectual Prep document and the Model Lesson. Everything below is
+    drawn from them &mdash; see &ldquo;How this lines up with the district&rdquo;. Where a district
+    document contradicts this plan, <b>the district document wins</b>.</p>
+  </div>
+
+  <section>
+    <div class="shead"><h2>At a glance</h2><span class="cap">before the bell</span></div>
+    <div class="glance">
+      <div class="g"><span class="k">Driving question</span><span class="v">What causes some objects to stop and other objects to keep moving?</span></div>
+      <div class="g"><span class="k">You need</span><span class="v">Projector for the deck &middot; one device per student, <b>the same device all three days</b> &middot; sound on (headphones if you have them) &middot; the lesson link</span></div>
+      <div class="g"><span class="k">Built to fit</span><span class="v">Three sessions: Monday 49 min &middot; Wednesday 35 min &middot; Friday 35 min</span></div>
+      <div class="g"><span class="k">Students produce</span><span class="v">4 data tables (36 runs: 3 trials of each of 12 setups) &middot; 27 scored questions, asked two or three at a time &middot; no writing</span></div>
+      <div class="g"><span class="k">No prep for the lab</span><span class="v">Cart, track, surfaces, ramp and truck are all in the browser. For your own demos: a chair, a binder and three books, an empty backpack and a full backpack</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><h2>The three days</h2><span class="cap">a test every day</span></div>
+    <div class="tablewrap">
+      <table class="d">
+        <thead><tr><th>Day</th><th>You show first, devices closed</th><th>Students do on the site</th><th>Runs</th><th>Questions</th><th>The day stops at</th></tr></thead>
+        <tbody>
+          <tr><td style="white-space:nowrap"><b>Day 1</b><br><span class="src">Mon &middot; 49 min</span></td>
+              <td>Force, friction, a rougher surface stops things sooner. Then how the screen works.</td>
+              <td>Opening pages with three short checks (<b>what we talked about</b> 3, <b>cart check</b> 2, <b>plan check</b> 2) and the &ldquo;I can&rdquo; page, six words, the <b>word check</b> (2), <b>Test 1</b>: surfaces (ice, wood, carpet, sand), the <b>Test 1 check</b> (3)</td>
+              <td class="n">12</td><td class="n">12</td><td>End of Day 1 screen</td></tr>
+          <tr><td style="white-space:nowrap"><b>Day 2</b><br><span class="src">Wed &middot; 35 min</span></td>
+              <td>The three push sizes. The ramp, and &ldquo;you do not push the car&rdquo;.</td>
+              <td><b>Test 2</b>: push size (small, medium, big), the <b>Test 2 check</b> (2). <b>Test 3</b>: ramp (1, 2, 3 books high), the <b>Test 3 check</b> (2)</td>
+              <td class="n" style="white-space:nowrap">9 + 9</td><td class="n">4</td><td>End of Day 2 screen</td></tr>
+          <tr><td style="white-space:nowrap"><b>Day 3</b><br><span class="src">Fri &middot; 35 min</span></td>
+              <td>The heavy truck and the word <b>mass</b>. Then claim, evidence, reasoning.</td>
+              <td><b>Test 4</b>: car against truck, the <b>Test 4 check</b> (2). Then 2 look-back questions, 5 picks that build the explanation, 2 exit questions</td>
+              <td class="n">6</td><td class="n">11</td><td>&ldquo;Lesson complete&rdquo;</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box warn" style="margin-top:.8rem">
+      <span class="lbl">The order matters every day: you first, then the site</span>
+      <p>The site opens Day 1 with &ldquo;Mr. O just showed you three things&rdquo;, Day 2 with &ldquo;Mr. O
+      just showed you two new tests&rdquo; and Day 3 with &ldquo;Mr. O just showed you one new test and one
+      new word&rdquo;. Those pages are a reminder, not the first teaching. <b>Keep devices closed until you
+      have shown the new thing.</b></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><h2>Listen, then Next</h2><span class="cap">how every information screen works</span></div>
+    <ul class="tight">
+      <li><b>One step is open.</b> Each information screen is cut into steps. The steps after the open step
+      are locked and blank.</li>
+      <li><b>The open step has one big Listen button.</b> When the voice reaches the end, the step gets a
+      check mark and the next step unlocks. Stopping the voice early does not count; the button then says
+      &ldquo;Listen again, all the way to the end&rdquo;.</li>
+      <li><b>The Next button does not exist until every step on the page was heard.</b> On a push screen
+      the same rule covers anything new &mdash; a new surface, the first average, the ramp, the truck. The
+      new thing is explained first, and the push button appears after the explanation was heard.</li>
+      <li><b>&ldquo;My Next button is gone&rdquo; is not a broken site.</b> A step on that page has no check
+      mark yet. Find that step and press Listen.</li>
+      <li><b>A device with no voice</b> shows &ldquo;Read this part first&hellip;&rdquo;, waits, then offers
+      &ldquo;I read this part&rdquo;. The lesson still works; that student reads in place of listening.</li>
+      <li><b>Nothing is heard a second time.</b> The steps a student heard are saved with that
+      student&rsquo;s work, so coming back on another day does not replay them.</li>
+      <li><b>What the lock proves, and what the lock cannot prove.</b> The audio for every step played to
+      the end, in order. The lock cannot prove a child was listening. Your eyes still matter.</li>
+      <li><b>To read a screen yourself without listening,</b> use the <b>Teacher preview</b> link at the
+      bottom of the cover (teacher PIN). Every step is unlocked there and nothing is saved or sent, so
+      Teacher preview is also the safe way to model on the projector.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="shead"><h2>The helper</h2><span class="cap">a comment after every push</span></div>
+    <p class="src" style="margin:0 0 .8rem">After each push lands, a small robot face appears next to the
+    button with the label <b>Your helper says:</b>. The helper uses only two things: the distances already
+    in that student&rsquo;s data table, and the prediction that student locked in. Nothing is made up.</p>
+    <ul class="tight">
+      <li><b>First push of the lesson:</b> &ldquo;Hi! I am your helper. I watch every push with you.&rdquo;</li>
+      <li><b>First trial of a new setup:</b> the helper puts the new distance next to the setup before, says
+      which way the distance went, and asks a question. Example: &ldquo;Whoa! The cart traveled 205 cm on
+      wood. On ice the cart traveled about 493 cm. The cart stopped sooner on wood. What is different about
+      wood?&rdquo; The numbers in a real line are that student&rsquo;s own.</li>
+      <li><b>Second trial of the same setup:</b> the helper puts the two distances side by side. Close
+      distances get a line such as &ldquo;Nothing changed, so the distances are close.&rdquo; Distances
+      further apart get &ldquo;One push can be a little off. That is why you push three times.&rdquo;</li>
+      <li><b>Third trial:</b> the helper lists all three distances together, the three distances the average
+      is made from.</li>
+      <li><b>Once in each test:</b> &ldquo;Remember your prediction?&rdquo; The helper says whether the
+      distances so far match the prediction. A miss gets: &ldquo;That is OK. Scientists learn the most from
+      a prediction that misses.&rdquo;</li>
+      <li><b>The helper asks, and nothing on the screen collects an answer.</b> That question is your
+      opening while you walk the room: &ldquo;What did your helper just ask you? What do you think?&rdquo;</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="shead"><h2>Understanding checks</h2><span class="cap">27 scored questions &middot; two or three at a time</span></div>
+    <p class="src" style="margin:0 0 .8rem">A <b>check</b> is a short set of two or three questions. The site
+    asks a check right after the thing the questions are about: the three things you showed, the cart,
+    the plan, the six words, and each test.
+    The questions about a test used to wait in one block on Day 3. Now each test is followed by that
+    test&rsquo;s own questions, on the same day.</p>
+    <div class="box">
+      <span class="lbl">If you are covering this class &mdash; what to say</span>
+      <p><b>What a check is for.</b> &ldquo;A check is two or three questions about the thing you just
+      learned. A check shows whether you understood that one thing before you go on. A check is part of
+      the lesson. A check is not a test, and nobody is in trouble for a miss.&rdquo;</p>
+      <p style="margin-top:.45rem"><b>When a student misses a question.</b> The site does the work. After a
+      wrong first pick the site says &ldquo;Not that one &mdash; try once more&rdquo; and takes the wrong
+      choice away. After the second pick the site shows the right answer and one or two sentences that
+      explain the answer. Have the student press the speaker, listen to that explanation, and press Next.
+      You do not have to re-teach on the spot, and do not give the answer before the second pick.</p>
+      <p style="margin-top:.45rem"><b>Who sees the misses.</b> The teacher dashboard lists who missed which
+      question, under <b>Question by Question</b>, so Mr. O can follow up. The point for a question is
+      earned on the first pick only.</p>
+    </div>
+    <div class="tablewrap">
+      <table class="d">
+        <thead><tr><th>Day</th><th>Title on the screen</th><th>Comes right after</th><th>Questions</th><th>What the questions ask</th></tr></thead>
+        <tbody>
+          <tr><td style="white-space:nowrap"><b>Day 1</b></td><td>What we talked about</td><td>The page &ldquo;What we just talked about&rdquo;</td><td class="n">3</td>
+              <td>Which one is a force: pulling a chair. What the rubbing of two hands is called: friction. Which surface has more friction: a smooth surface like a desk or a rough surface like a sleeve.</td></tr>
+          <tr><td style="white-space:nowrap"><b>Day 1</b></td><td>Cart check</td><td>Meet your cart</td><td class="n">2</td>
+              <td>What we measure after every push. What a short distance tells us.</td></tr>
+          <tr><td style="white-space:nowrap"><b>Day 1</b></td><td>Plan check</td><td>The page &ldquo;Here is the plan&rdquo;</td><td class="n">2</td>
+              <td>What changes in Test 1: the surface. What the student does every single time the cart stops: measure the distance and write the distance in the data table.</td></tr>
+          <tr><td style="white-space:nowrap"><b>Day 1</b></td><td>Word check</td><td>The six words</td><td class="n">2</td>
+              <td>What a force is. What friction is.</td></tr>
+          <tr><td style="white-space:nowrap"><b>Day 1</b></td><td>What did Test 1 show?</td><td>The Test 1 results page</td><td class="n">3</td>
+              <td>Which surface let the cart roll the farthest. What caused the different distances when every push was the same. On which surface friction was the strongest.</td></tr>
+          <tr><td style="white-space:nowrap"><b>Day 2</b></td><td>What did Test 2 show?</td><td>The Test 2 results page</td><td class="n">2</td>
+              <td>Which push sent the cart the farthest on wood. What happened to the distance when the push got bigger.</td></tr>
+          <tr><td style="white-space:nowrap"><b>Day 2</b></td><td>What did Test 3 show?</td><td>The Test 3 results page</td><td class="n">2</td>
+              <td>Which ramp sent the car the farthest. What starting higher gives the car more of (energy).</td></tr>
+          <tr><td style="white-space:nowrap"><b>Day 3</b></td><td>What did Test 4 show?</td><td>The Test 4 results page</td><td class="n">2</td>
+              <td>With the same push, whether the car or the truck traveled farther. Why the truck stopped sooner.</td></tr>
+          <tr><td style="white-space:nowrap"><b>Day 3</b></td><td>Look back at your tests</td><td>The Test 4 check</td><td class="n">2</td>
+              <td>What a cart does on smooth ice with almost no friction. Which cart has more friction pushing back: the cart on carpet or the cart on ice.</td></tr>
+          <tr><td style="white-space:nowrap"><b>Day 3</b></td><td>Build the explanation</td><td>The two look-back questions</td><td class="n">5</td>
+              <td>A friend&rsquo;s claim and the proof from the student&rsquo;s own data. Then the claim, the evidence and the reasoning for Test 1.</td></tr>
+          <tr><td style="white-space:nowrap"><b>Day 3</b></td><td>Exit ticket</td><td>The explanation</td><td class="n">2</td>
+              <td>Why a sled goes farther on snow than on grass. Which cart has more energy of motion: the cart pushed hard or the cart pushed softly.</td></tr>
+          <tr><td colspan="3"><b>All three days</b> &mdash; Day 1 has 12, Day 2 has 4, Day 3 has 11</td><td class="n"><b>27</b></td><td>Every question is multiple choice and is asked one time only.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="tight" style="margin-top:.8rem">
+      <li><b>The button before a check says what is coming.</b> On &ldquo;What we just talked
+      about&rdquo; the button reads &ldquo;Answer 3 questions about what we talked about&rdquo;. On Meet
+      your cart: &ldquo;Answer 2 questions about the cart&rdquo;. On &ldquo;Here is the plan&rdquo;:
+      &ldquo;Answer 2 questions about the plan&rdquo;. On the Test 1 results page: &ldquo;Answer 3
+      questions about Test 1&rdquo;. The other three tests work the same way.</li>
+      <li><b>The first check asks about your three demos.</b> The right answers are &ldquo;Pulling a
+      chair&rdquo;, &ldquo;Friction&rdquo; for the rubbing hands, and &ldquo;A rough surface, like your
+      sleeve&rdquo;. A class that did not see the chair, the rubbing hands and the desk and sleeve meets
+      those three questions cold.</li>
+      <li><b>A question about a test shows that test&rsquo;s data table on the same screen.</b> The student
+      reads the answer off the student&rsquo;s own distances. The speaker button reads the question and the
+      answer choices out loud.</li>
+      <li><b>The name page comes right after the cover</b> (since 11/11), so every page and every answer
+      reaches your dashboard with the student&rsquo;s name from the first minute. The three opening checks
+      (what we talked about, the cart check and the plan check) come after it.</li>
+      <li><b>A student who started this lesson before 10/11,</b> when the checks were added, is taken to
+      each check that student has not answered yet, and then back to the same place as before.</li>
+      <li><b>Not checked for this plan:</b> the site sends the list of missed questions while a student is
+      still working, not only at the end. Whether the dashboard shows a student&rsquo;s misses before that
+      student finishes all three days was not looked at on the live dashboard.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="shead"><h2>Day 1 &mdash; the teach sequence</h2><span class="cap">Monday &middot; 49 min &middot; ~12 min, then release</span></div>
+    <div class="seq">
+      <div class="step"><div class="t">0&ndash;2 min</div><div class="b">
+        <h4>Hook &mdash; the driving question</h4>
+        <p>Deck slide 2. Read the question twice. Turn-and-talk for 45 seconds, then take three answers into
+        two columns on the board: <b>stops fast</b> / <b>keeps going</b>. Correct nothing &mdash; the lab
+        settles the answer.</p>
+      </div></div>
+      <div class="step"><div class="t">2&ndash;4 min</div><div class="b">
+        <h4>Force is a push or a pull</h4>
+        <p>Slide 3. Two students push a chair, then pull the chair. Both are forces. Say the cognate:
+        <b>fuerza</b>.</p>
+      </div></div>
+      <div class="step"><div class="t">4&ndash;6 min</div><div class="b">
+        <h4>Friction pushes back</h4>
+        <p>Slide 4. Everyone rubs their palms together &mdash; that heat is friction. Then slide a palm
+        across the desk, then across a sleeve. Which was harder?</p>
+        <span class="say">Put on the board and leave up for all three days: &ldquo;Rougher surface = more friction = stops sooner.&rdquo;</span>
+      </div></div>
+      <div class="step"><div class="t">6&ndash;8 min</div><div class="b">
+        <h4>Six words, then the big idea</h4>
+        <p>Slides 5 and 6. Say each word, the class says the word back, point at the meaning. Ninety
+        seconds, no lecture: the site teaches all six words again, one at a time. Teach <b>force</b> and
+        <b>friction</b> properly; let the site carry motion, energy, gravity and surface.</p>
+      </div></div>
+      <div class="step"><div class="t">8&ndash;12 min</div><div class="b">
+        <h4>Brief Test 1 and show how the screen works</h4>
+        <p>Slides 7&ndash;10. Name the rule: change <b>one</b> thing, keep everything else the same. Today
+        that one thing is the surface. Then open <b>Teacher preview</b> on the projector and model three
+        things: press <b>Listen</b> and wait for the check mark; one full push (<b>Push the cart</b>, watch
+        where the cart stops, <b>Write in my table</b>); and read one helper line out loud. Say that every
+        push is done <b>three times</b> and that this lesson takes <b>three days</b> &mdash; nobody is meant
+        to finish today.</p>
+        <span class="say">The three ideas you just taught (force, friction, rougher surface) come back on the site as a page called &ldquo;What we just talked about&rdquo;. The page names your chair, the rubbing hands and the desk and sleeve, so use those same demos. The first check on the site, 3 questions, asks about each of the three.</span>
+      </div></div>
+      <div class="step release"><div class="t">12 min +</div><div class="b">
+        <h4>Release &mdash; hand out the link</h4>
+        <p>Slide 11. The rest of the period is theirs. In order: <b>pick your name</b>, then the opening
+        pages (the big question, why you should care, what we just talked about and a <b>check of 3
+        questions</b>, meet your cart and the <b>cart check</b> of 2 questions, the plan and the <b>plan
+        check</b> of 2 questions, then the &ldquo;I can&rdquo; page), six words, the <b>word check</b>
+        of 2 questions, then <b>Test 1</b>: one prediction, <b>12 pushes</b> (ice, wood, carpet and
+        sand, three trials each), a results page that explains the average, and the <b>Test 1 check</b> of
+        3 questions. You circulate.</p>
+        <span class="say">Day 1 has the most listening of the three days: about 13 minutes of locked audio (an estimate from a word count, not timed with a student). Expect a quiet room for the first ten minutes.</span>
+      </div></div>
+      <div class="step"><div class="t">on the site</div><div class="b">
+        <h4>The &ldquo;I can&rdquo; page &mdash; the last page before the words</h4>
+        <p>The page is titled <b>&ldquo;By the end of these three days you can say:&rdquo;</b> and comes
+        after the plan check, right before the words. The page has four lines, each with a
+        Listen of its own:</p>
+        <ul class="tight">
+          <li>I can tell what makes a thing start moving and what makes a thing stop.</li>
+          <li>I can use my data to say why one surface let the cart go farther.</li>
+          <li>I can show that a bigger push sends the cart farther.</li>
+          <li>I can use the distances in my data table to back up what I say.</li>
+        </ul>
+        <span class="say">The button &ldquo;I am ready &mdash; let me start&rdquo; appears after the fourth line was heard and leads to the first word. The name page comes earlier, right after the cover, and asks for one thing only: the student&rsquo;s name.</span>
+      </div></div>
+      <div class="step"><div class="t">5 checks</div><div class="b">
+        <h4>Where the checks fall on Day 1 &mdash; 12 questions</h4>
+        <p><b>What we talked about, 3 questions,</b> right after the page &ldquo;What we just talked
+        about&rdquo;: one question for each thing you showed. <b>Cart check, 2 questions,</b> right after
+        Meet your cart. <b>Plan check, 2 questions,</b> right after &ldquo;Here is the plan&rdquo;. Those
+        three checks come before the words. <b>Word check, 2 questions,</b> right after the sixth
+        word: one about force, one about friction. <b>Test 1 check, 3 questions,</b> right after the
+        Test 1 results page, with the student&rsquo;s Test 1 data table on the same screen.</p>
+        <span class="say">A wrong first pick gets one more try. Then the site shows the answer and explains the answer. Stand behind a student at the Test 1 check and ask: &ldquo;Show me in your data table where you found that answer.&rdquo;</span>
+      </div></div>
+      <div class="step"><div class="t">the stop</div><div class="b">
+        <h4>End of Day 1 &mdash; the answer today is &ldquo;stop&rdquo;</h4>
+        <p>After the Test 1 check the site shows <b>End of Day 1</b>: what the student did, what comes
+        next time, then &ldquo;Ask Mr. O if you should go on to Day 2.&rdquo; Two buttons follow:
+        <b>Mr. O said I can start Day 2</b> and <b>Mr. O said stop here for today</b>. On Day 1 every hand
+        that goes up gets the same answer: <b>stop here for today</b>. The screen then says the work is
+        saved and the page can be closed.</p>
+        <span class="say">The gate is a question, not a lock: no PIN sits behind the yes button. A student who presses yes lands on &ldquo;Mr. O just showed you two new tests&rdquo; before you have shown anything. Watch for early finishers and give them IXL <b>XPH</b> (see IXL below).</span>
+      </div></div>
+      <div class="step release"><div class="t">last 4 min</div><div class="b">
+        <h4>Close &mdash; the two curling clips</h4>
+        <p>After the Test 1 tables are full. Open both clips from <b>mroteacher.com/science-videos</b>.</p>
+        <p><b>Slide 12, the filmed clip,</b> about 31 seconds. Read the caption out loud yourself.
+        Ask: &ldquo;What are the sweepers doing to the friction?&rdquo;</p>
+        <p><b>Slide 13, the drawn clip,</b> about 1 minute. The same push two times: first nobody sweeps,
+        then two sweepers rub the ice in front of the stone. Press Play one time. The drawn clip reads
+        the words out loud and waits for each sentence to end. When the clip says &ldquo;Rub your
+        hands,&rdquo; everyone rubs. Ask after: &ldquo;Why did the stone go farther the second time?&rdquo;</p>
+        <p>No internet, or the computer will not talk? Play the <a href="https://drive.google.com/file/d/1fOKqS0ZIDCIMJGB4rREmttwoJidn5aDq/view">video copy of the drawn clip</a> instead
+        (in this folder, about 43 seconds). Same pictures and words; a recorded voice reads them.</p>
+        <span class="say">You want three links: the brushes warmed the ice, warmer ice is more slippery, more slippery means less friction. The clip says &ldquo;warmer&rdquo; and never says the ice melts, so use the same word. The 10 meters and 12 meters in the drawn clip come from the clip&rsquo;s own math and were chosen to show the idea. The time budget below leaves no spare minutes on Monday for this close. See &ldquo;Monday does not fit by this estimate&rdquo;.</span>
+      </div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><h2>Day 2 &mdash; the teach sequence</h2><span class="cap">Wednesday &middot; 35 min &middot; ~6 min, then release</span></div>
+    <div class="seq">
+      <div class="step"><div class="t">0&ndash;1 min</div><div class="b">
+        <h4>Devices stay closed &mdash; recall first</h4>
+        <p>Slide 14. The first screen a student meets today is the End of Day 1 screen asking &ldquo;What did
+        Mr. O say?&rdquo;, and the page after that begins &ldquo;Mr. O just showed you two new tests.&rdquo;
+        So show the two tests before any device opens.</p>
+        <span class="say">Quick recall: &ldquo;On Monday, on which surface did the cart travel the farthest? Why?&rdquo; You want ice, because ice has the least friction.</span>
+      </div></div>
+      <div class="step"><div class="t">1&ndash;3 min</div><div class="b">
+        <h4>Show the push test &mdash; three sizes of push</h4>
+        <p>Slide 15. <b>The surface stays the same every time: wood.</b> The one thing that changes is how
+        hard the push is. Act out the three sizes with your hand in the air, in the site&rsquo;s own words: a
+        <b>small push</b> is a little tap, a <b>medium push</b> is a normal push, a <b>big push</b> is a hard
+        shove. Do not push a real thing across a desk &mdash; how far the cart travels is the prediction.</p>
+        <span class="say">Ask: &ldquo;In Test 1 we changed the surface. What do we change in Test 2?&rdquo; You want &ldquo;how hard we push&rdquo;.</span>
+      </div></div>
+      <div class="step"><div class="t">3&ndash;6 min</div><div class="b">
+        <h4>Show the ramp &mdash; and say &ldquo;no push&rdquo; twice</h4>
+        <p>Slide 16. A <b>ramp</b> is a slope, like a slide at the park. Prop a binder on one book and hold up
+        the stack: 1 book high, then 2 books, then 3 books. <b>You do NOT push the car. You let the car go at
+        the top, and gravity pulls the car down the ramp.</b> Say that twice. Students pushed 21 times before
+        this test and the habit carries over. Let one marker go from the 1-book ramp to show
+        &ldquo;let go&rdquo;; do not try the taller ramps &mdash; that is the test.</p>
+        <span class="say">The line the site ends on: &ldquo;Every test still changes one thing only. That is what makes the test fair.&rdquo;</span>
+      </div></div>
+      <div class="step release"><div class="t">6 min +</div><div class="b">
+        <h4>Release &mdash; 18 runs across two tests</h4>
+        <p>Slide 17. Students open the lesson on <b>the same device as Monday</b>, press <b>Pick up where I
+        left off</b>, choose their name, and press <b>Pick up where I left off</b> again. At the End of
+        Day 1 screen the answer is now <b>Mr. O said I can start Day 2</b>. Then: the reminder page,
+        <b>Test 2</b> (one prediction, <b>9 pushes</b>: small, medium and big, three trials each, results
+        page), the <b>Test 2 check</b> of 2 questions, <b>Test 3</b> (one prediction, <b>9 runs</b>: 1, 2
+        and 3 books high, three trials each, results page) and the <b>Test 3 check</b> of 2 questions.</p>
+        <span class="say">On the name page the large button is <b>Pick up where I left off</b>. The small button, &ldquo;Start over (teacher PIN)&rdquo;, is the only one that erases a student&rsquo;s saved tables, and that button asks for your PIN first.</span>
+      </div></div>
+      <div class="step"><div class="t">2 checks</div><div class="b">
+        <h4>Where the checks fall on Day 2 &mdash; 4 questions</h4>
+        <p><b>Test 2 check, 2 questions,</b> right after the Test 2 results page: which push sent the cart
+        the farthest on wood, and what happened to the distance when the push got bigger. <b>Test 3 check,
+        2 questions,</b> right after the Test 3 results page: which ramp sent the car the farthest, and
+        what starting higher gives the car more of. Each check shows that test&rsquo;s data table on the
+        same screen.</p>
+        <span class="say">The second Test 3 question is the one to listen for. The right answer is &ldquo;energy&rdquo;: a car that starts higher has more energy.</span>
+      </div></div>
+      <div class="step"><div class="t">the stop</div><div class="b">
+        <h4>End of Day 2 &mdash; the answer today is &ldquo;stop&rdquo;</h4>
+        <p>After the Test 3 check the site shows <b>End of Day 2</b> and &ldquo;Ask Mr. O if you should
+        go on to Day 3.&rdquo; The answer is <b>Mr. O said stop here for today</b>: Day 3 opens with the
+        truck and the word mass, and you have not taught either yet.</p>
+        <span class="say">A student still inside Test 1 from Monday keeps going from the same push, then answers the 3 questions of the Test 1 check. When that student reaches the End of Day 1 screen today, the answer is yes.</span>
+      </div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><h2>Day 3 &mdash; the teach sequence</h2><span class="cap">Friday &middot; 35 min &middot; ~7 min, then release</span></div>
+    <div class="seq">
+      <div class="step"><div class="t">0&ndash;1 min</div><div class="b">
+        <h4>Devices stay closed &mdash; recall first</h4>
+        <p>Slide 18. Today the site opens with &ldquo;Mr. O just showed you one new test and one new
+        word.&rdquo; Show both before any device opens.</p>
+        <span class="say">Quick recall: &ldquo;On Wednesday, which ramp sent the car the farthest? Did anybody push the car?&rdquo;</span>
+      </div></div>
+      <div class="step"><div class="t">1&ndash;4 min</div><div class="b">
+        <h4>Teach the word mass, then show the truck test</h4>
+        <p>Slides 19 and 20. <b>Mass is how much stuff a thing is made of.</b> Hold up an empty backpack and a
+        full backpack and let two students lift each one. The full backpack has more mass. Then the test:
+        you push a car, then you push a truck. <b>The truck is heavier than the car, so the truck has more
+        mass. The car and the truck get the very same push, on the same wood.</b> Do not slide the
+        backpacks across the floor &mdash; sliding gives away the answer to the test.</p>
+        <span class="say">Most of the room will predict the truck, because heavy feels powerful. Let them. The distances in the data table are the argument, not you. Teach the word mass plainly here: &ldquo;The truck has more mass&rdquo; is the right answer to one of today&rsquo;s questions.</span>
+      </div></div>
+      <div class="step"><div class="t">4&ndash;7 min</div><div class="b">
+        <h4>Model claim, evidence, reasoning &mdash; before release</h4>
+        <p>Slide 21. <b>Nobody writes an explanation.</b> A student picks three times: the claim, then the
+        evidence, then the reasoning. The site puts the three picks together into one explanation and shows
+        the explanation back. Build one on the board with made-up distances, saying each part as you choose,
+        <b>then erase the board</b>.</p>
+        <span class="say">The words on the screen, so use the same words: &ldquo;A claim is what you think is true. Evidence is the distances from your data table that show your claim is true. Reasoning is the reason why your claim is true.&rdquo; Friday has few spare minutes for a mid-period stop, so the model comes first.</span>
+      </div></div>
+      <div class="step release"><div class="t">7 min +</div><div class="b">
+        <h4>Release &mdash; the last test, then the thinking</h4>
+        <p>Slide 22. Same device, <b>Pick up where I left off</b>, name, <b>Pick up where I left off</b>. At
+        the End of Day 2 screen the answer is <b>Mr. O said I can start Day 3</b>. Then: the reminder page,
+        <b>Test 4</b> (one prediction, <b>6 pushes</b>: the car three times, the truck three times, results
+        page), the <b>Test 4 check</b> of 2 questions, <b>2 look-back questions</b>, <b>5 picks</b> (a
+        friend&rsquo;s claim and the proof, then claim, evidence and reasoning), and <b>2 exit
+        questions</b>. All 11 are multiple choice.</p>
+      </div></div>
+      <div class="step"><div class="t">4 sets</div><div class="b">
+        <h4>Where the questions fall on Day 3 &mdash; 11 questions</h4>
+        <p><b>Test 4 check, 2 questions,</b> right after the Test 4 results page: with the same push, did
+        the car or the truck travel farther, and why did the truck stop sooner. <b>Look back at your tests,
+        2 questions:</b> what a cart does on smooth ice with almost no friction, and which cart has more
+        friction pushing back, the cart on carpet or the cart on ice. <b>Build the explanation, 5
+        picks.</b> <b>Exit ticket, 2 questions:</b> why a sled goes farther on snow than on grass, and which
+        cart has more energy of motion.</p>
+        <span class="say">The right answer to &ldquo;why did the truck stop sooner&rdquo; is &ldquo;The truck has more mass&rdquo;. That is why the word mass is taught before any device opens.</span>
+      </div></div>
+      <div class="step"><div class="t">to the bell</div><div class="b">
+        <h4>&ldquo;Lesson complete&rdquo;</h4>
+        <p>The last screen shows the score, the time on task, <b>the explanation the student built</b>, the
+        finished data tables, and a list titled &ldquo;Look at these again with Mr. O&rdquo;. Sit near
+        whoever is still working. Anyone who does not finish picks up at the same question next time &mdash;
+        <b>on the same device</b>.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><h2>The time budget</h2><span class="cap">estimates &middot; not yet timed with the class</span></div>
+    <div class="tablewrap">
+      <table class="d">
+        <thead><tr><th>Day</th><th>Period</th><th>You teach</th><th>Devices on</th><th>Locked listening</th><th>Runs</th><th>Questions</th><th>Total</th><th>Left over</th></tr></thead>
+        <tbody>
+          <tr><td><b>Day 1</b> Mon</td><td class="n">49</td><td class="n">12</td><td class="n">3</td><td class="n">~13</td><td class="n">~6</td><td class="n" style="white-space:nowrap">~13 to 19</td><td class="n" style="white-space:nowrap">~47 to 53</td><td class="n">2 left, to 4 over</td></tr>
+          <tr><td><b>Day 2</b> Wed</td><td class="n">35</td><td class="n">6</td><td class="n">3</td><td class="n">~7</td><td class="n">~9</td><td class="n" style="white-space:nowrap">~6 to 8</td><td class="n" style="white-space:nowrap">~31 to 33</td><td class="n">~2 to 4</td></tr>
+          <tr><td><b>Day 3</b> Fri</td><td class="n">35</td><td class="n">7</td><td class="n">3</td><td class="n">~3</td><td class="n">~3</td><td class="n" style="white-space:nowrap">~12 to 18</td><td class="n" style="white-space:nowrap">~28 to 34</td><td class="n">~1 to 7</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="tight" style="margin-top:.8rem">
+      <li><b>All numbers are minutes. Every number with a ~ is an estimate.</b> None has been timed on
+      a Chromebook or with a student.</li>
+      <li><b>What the Questions column counts: questions and predictions.</b> Day 1: 12 questions and 1 prediction. Day 2:
+      4 questions and 2 predictions. Day 3: 11 questions and 1 prediction. The estimate assumes
+      <b>one to one and a half minutes for each question</b>, read aloud, with the explanation that
+      follows the answer, and <b>one minute for each prediction</b>. That is the same assumption this
+      table used before the checks were added, so the change comes from the number of questions on
+      each day. A missed question with a second try may run longer than a minute and a half.</li>
+      <li><b>Locked listening</b> comes from two word counts taken on 10/11 from the site&rsquo;s own
+      files. The site&rsquo;s QA page counts the steps a student has to hear: 1,969 words on Day 1 (72 of
+      those are the new &ldquo;I can&rdquo; page), 1,170 on Day 2 and 519 on Day 3. That count takes each
+      push screen at the first push only. The steps heard later inside a test &mdash; why three trials,
+      each new surface, the big push, the taller ramps, the truck &mdash; add 156 words on Day 1, 58 on
+      Day 2 and 39 on Day 3. The explanation of the first average, heard one time on Day 1, is in
+      neither count. The minutes assume about 170 words a minute, the pace the earlier estimate used for
+      a Mac voice. A Chromebook voice may read slower.</li>
+      <li><b>Runs</b> assume about half a minute for each push or ramp run, with the helper line read.</li>
+      <li><b>Monday does not fit by this estimate.</b> Monday had 2 questions and now has 12. The
+      estimate comes to about 47 to 53 minutes against a 49-minute period, and that is before the
+      curling close. The close is two clips now, the filmed clip and the drawn clip, and takes about
+      4 minutes. That number is an estimate too: the drawn clip has not been timed with a real voice. A student who has not reached the End of Day 1
+      screen at the bell picks up at the same push or the same question on Wednesday.</li>
+      <li><b>Wednesday and Friday run close to the bell.</b> Friday had 13 questions in one block and
+      now has 11. Wednesday had none and now has 4. By this estimate Wednesday ends with about 2 to 4
+      minutes to spare and Friday with about 1 to 7. Wednesday has no room for work carried over from
+      Monday. Keep your own minutes to 6 on Wednesday and 7 on Friday.</li>
+      <li><b>A student who runs out of time loses nothing.</b> The site reopens at the same place on
+      the same device, in a WIN block or the next science period.</li>
+      <li><b>Start on a Monday.</b> Day 1 needs about 47 to 53 minutes by this estimate, which is more
+      than a whole Wednesday or Friday period.</li>
+      <li><b>Time the first day.</b> Note when the first and the last student reach the End of Day 1
+      screen, then correct this table.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="shead"><h2>What the lab does</h2><span class="cap">36 runs &middot; four tests &middot; three sessions</span></div>
+    <p class="src" style="margin:0 0 .8rem">Students predict, run every trial, and read answers off their own
+    table. The distances come from real physics, reported in whole centimeters, with about 4% variation
+    per run. <b>Every setup is run three times</b>, so the three distances never match exactly and the
+    average is worth taking. The site finds the average and explains the word at their level: the average
+    is one distance that stands for all three trials, and the average is in the middle &mdash; not the
+    smallest distance, not the biggest. Nobody adds or divides. A push gives
+    <i>d</i>&nbsp;=&nbsp;v&sup2;&nbsp;&divide;&nbsp;2&mu;g; a ramp gives <i>d</i>&nbsp;=&nbsp;h&nbsp;&divide;&nbsp;&mu;
+    (height over friction); a heavier vehicle divides that distance by the vehicle&rsquo;s mass.
+    One consequence worth knowing: the car in Test 4 lands on the same number as
+    wood&nbsp;+&nbsp;medium push in Test 1 and Test 2 &mdash; same car, same push, same surface. A student who
+    notices that is reading the data table.</p>
+    <div class="tablewrap">
+      <table class="d">
+        <thead><tr><th>Test</th><th>Held constant</th><th>Changed</th><th>Runs</th><th>Expected averages</th></tr></thead>
+        <tbody>
+          <tr><td><b>Test 1</b> &mdash; surfaces <span class="src">Day 1</span></td><td>Medium push</td><td>Ice / Wood / Carpet / Sand</td><td class="n">12</td>
+              <td class="n">494 &middot; 206 &middot; 99 &middot; 55 cm</td></tr>
+          <tr><td><b>Test 2</b> &mdash; push size <span class="src">Day 2</span></td><td>Wood</td><td>Small / Medium / Big push</td><td class="n">9</td>
+              <td class="n">109 &middot; 206 &middot; 333 cm</td></tr>
+          <tr><td><b>Test 3</b> &mdash; ramp <span class="src">Day 2</span></td><td>Same car, wood, no push</td><td>1 / 2 / 3 books high</td><td class="n">9</td>
+              <td class="n">83 &middot; 167 &middot; 250 cm</td></tr>
+          <tr><td><b>Test 4</b> &mdash; mass <span class="src">Day 3</span></td><td>Medium push, wood</td><td>Car / Truck</td><td class="n">6</td>
+              <td class="n">206 &middot; 82 cm</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box warn" style="margin-top:.8rem">
+      <span class="lbl">Do not project the expected averages</span>
+      <p>They are here so you can spot a table that went wrong. Ice runs about <b>nine times</b> farther
+      than sand, the ramp roughly doubles then triples, and the car beats the truck by about
+      <b>two and a half times</b>. A single trial can sit up to 4% either side of these numbers. If a
+      student&rsquo;s ordering is different, check that every run was written in the table before
+      re-running the lab.</p>
+    </div>
+    <div class="box" style="margin-top:.8rem">
+      <span class="lbl">Where the 27 scored questions sit</span>
+      <p><b>Day 1, 12 questions:</b> what we talked about 3, cart check 2, plan check 2, word check 2
+      (force, friction), Test 1 check 3.
+      <b>Day 2, 4 questions:</b> Test 2 check 2, Test 3 check 2. <b>Day 3, 11 questions:</b> Test 4
+      check 2, look back 2, 5 picks that build the explanation, exit ticket 2. The four predictions are
+      never scored. The full list is under &ldquo;Understanding checks&rdquo;.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><h2>Misconceptions to watch for</h2><span class="cap">all four from the Unit Plan</span></div>
+    <div class="misc">
+      <div class="m"><span class="n">Unit Plan &middot; 1</span>
+        <p>Students confuse the relationships between force, motion and energy.</p>
+        <p class="fix"><b>Move:</b> keep force and friction as the only two words that carry weight on Day 1
+        and Day 2. Mass waits for Day 3.</p></div>
+      <div class="m"><span class="n">Unit Plan &middot; 2 &mdash; the big one</span>
+        <p>Students may not understand that an object in motion stays in motion unless acted on by an
+        unbalanced force.</p>
+        <p class="fix"><b>Move:</b> the ice run on Day 1 (~5 m, and the cart still stops) is the moment. Two
+        questions on Day 3 target this directly: the first look-back question and the first pick of the
+        explanation.</p></div>
+      <div class="m"><span class="n">Unit Plan &middot; 3</span>
+        <p>Students will be challenged to understand how energy is conserved during a collision.</p>
+        <p class="fix"><b>Move:</b> not in this lesson &mdash; collisions are Lesson 1.4. Park the question.</p></div>
+      <div class="m"><span class="n">Unit Plan &middot; 4</span>
+        <p>Students may need more support understanding that the speed of an object is related to its
+        energy.</p>
+        <p class="fix"><b>Move:</b> Test 2 on Day 2 is the evidence. Bigger push &rarr; more energy &rarr; farther.
+        The Test 2 check asks about the bigger push right after the test.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><h2>How this lines up with the district</h2><span class="cap">read 10/7 from the warehouse</span></div>
+    <ul class="tight">
+      <li><b>Test 3 is the district&rsquo;s most rigorous question.</b> Their Intellectual Prep
+      names that question outright: &ldquo;Predict what will happen to the car&rsquo;s speed and distance travelled if
+      the <b>angle of the ramp</b> is increased.&rdquo; Their own Rolling Cars photo is a board on a stack
+      of books &mdash; which is what the site draws.</li>
+      <li><b>Test 4 is the district&rsquo;s own Day 5 comparison</b>, car against truck, from their
+      Q1 slide deck.</li>
+      <li><b>Test 1 is in their enrichment list</b> &mdash; &ldquo;ramp races: use different
+      materials (wood, plastic, metal) &hellip; to understand how <b>surface texture</b> affects
+      motion&rdquo; &mdash; and their Day 4 is &ldquo;Stopping Motion&rdquo;, which is friction.</li>
+      <li><b>Test 2 matches their hard-versus-soft push</b>, and their catapult extension.</li>
+      <li><b>Three trials and an average now match the district.</b> Their Rolling Cars steps say
+      &ldquo;Do it three times each&rdquo; and &ldquo;Find the average of the three trials.&rdquo; The
+      site changed to three trials on 10/10, so that difference is gone.</li>
+      <li><b>Their step 11, &ldquo;Compare your predictions with the data&rdquo;, happens twice in every
+      test.</b> The helper asks &ldquo;Remember your prediction?&rdquo; part-way through, and the results
+      page puts the prediction next to the averages.</li>
+      <li><b>Where we still differ.</b> The district pushes real cars and measures with a ruler; the site
+      is a simulation. And their step 13 &mdash; &ldquo;if your prediction is not supported by your data,
+      explain what you think happened&rdquo; &mdash; is not asked on the site in the set students see.
+      The site tells a student kindly that a prediction missed and does not ask why. That question is
+      yours to ask out loud.</li>
+    </ul>
+    <div class="box" style="margin-top:.8rem">
+      <span class="lbl">Their materials, for reference</span>
+      <p>Extracts from the district slide deck, Model Lesson and Intellectual Prep are in
+      <b>district-q1-science-source-extracts.md</b>; the five source files are in
+      <b>district-sources/q1-science/</b>. Their Model Lesson document covers <b>Lesson 1.4</b>, not this
+      lesson &mdash; there is no district model lesson for 1.1. The comparison table inside the extracts
+      file was written on 10/7, before the site changed, and is out of date on the trial count.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><h2>Reaching this class</h2><span class="cap">Grade 3 SBAC, Spring 2026</span></div>
+    <p class="src" style="margin:0 0 .8rem">17 of 22 students are at <b>Level 1 in ELA</b> and 12 of 22 at Level 1
+    in math. Reading is the binding constraint, not the science &mdash; a task that reads hard measures
+    reading. The site is built around that; these are the moves that are yours.</p>
+    <ul class="tight">
+      <li><b>Point out the Listen button and the speaker button before they start.</b> Listen is on every
+      information screen. The speaker is on every question and reads the answer choices too, not just
+      the question.</li>
+      <li><b>Nobody types an explanation.</b> The explanation is three picks &mdash; claim, evidence,
+      reasoning &mdash; and the site joins the picks into one paragraph. The evidence choices are built
+      from that student&rsquo;s own distances.</li>
+      <li><b>A wrong answer gets one more try</b> before the answer is shown. The point still rides on the
+      first pick, so the data stays comparable to your other sites.</li>
+      <li><b>Leaving the page loses nothing, on the same device.</b> Pull-outs and absences resume mid-lab
+      with their data intact. Say so out loud &mdash; saying so lowers panic.</li>
+      <li><b>When a student needs your PIN on the name page.</b> Saved work is never cleared by one tap.
+      Three things ask for the teacher PIN: starting over in the middle of the lesson; starting on a
+      device that holds <b>another student&rsquo;s</b> saved work (the page names that student and says
+      &ldquo;ask Mr. O for help&rdquo;); and doing a <b>finished</b> lesson again. A make-up student on a
+      classmate&rsquo;s device is the second one, so expect to be called over.</li>
+      <li><b>A student who was absent on Day 1</b> starts at the cover and meets &ldquo;Mr. O just showed
+      you three things&rdquo; without having seen them. Give that student the chair, the rubbing hands
+      and the desk-and-sleeve in one minute before the device opens. The first check asks about all
+      three.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="shead"><h2>IXL to reinforce</h2><span class="cap">checked 10/8 against your account</span></div>
+    <p class="src" style="margin:0 0 .8rem">Not to teach the lesson &mdash; to practise afterwards, in a
+    WIN block, at home, for an early finisher at a day gate, or on a day the period gets eaten. Every skill
+    below was opened and a live question drawn. <b>Search by the three-letter code</b>: section numbers
+    change between levels, codes never do. Your display shows letters, so B&nbsp;=&nbsp;Kindergarten,
+    D&nbsp;=&nbsp;Grade&nbsp;2, E&nbsp;=&nbsp;Grade&nbsp;3, F&nbsp;=&nbsp;Grade&nbsp;4.</p>
+    <div class="tablewrap">
+      <table class="d">
+        <thead><tr><th>Code</th><th>Level</th><th>Skill</th><th>Reinforces</th><th>Watch for</th></tr></thead>
+        <tbody>
+          <tr><td><b>XPH</b></td><td class="n">F &middot; C.1</td><td>Identify directions of forces</td>
+              <td>Force vocabulary &mdash; <b>grade level</b>, and the plainest reading of any of them</td>
+              <td>streak gate</td></tr>
+          <tr><td><b>XLB</b></td><td class="n">B &middot; O.1</td><td>Design a race car track</td>
+              <td><b>Test 3</b> &mdash; the only ramp item on IXL</td>
+              <td>4 of 5 &mdash; forgives a miss</td></tr>
+          <tr><td><b>LK5</b></td><td class="n">D &middot; G.2</td><td>How do mass and force affect motion?</td>
+              <td><b>Test 4</b> &mdash; car vs truck</td>
+              <td>streak gate</td></tr>
+          <tr><td><b>MGM</b></td><td class="n">E &middot; G.2</td><td>Balanced and unbalanced forces</td>
+              <td>Discovery <b>Activity 8, tug-of-war</b> &mdash; which this lab does not cover</td>
+              <td><b>six correct in a row</b></td></tr>
+          <tr><td><b>8GH</b></td><td class="n">B &middot; F.3</td><td>The ways things move</td>
+              <td>Motion and position &mdash; taught on the vocabulary screen, not quizzed here</td>
+              <td>tokens &mdash; forgives a miss</td></tr>
+          <tr><td><b>8TM</b></td><td class="n">F &middot; C.4</td><td>How are speed and energy related?</td>
+              <td><b>District objective 3</b> &mdash; the only item anywhere that hits that objective directly</td>
+              <td>six options and a two-blank cloze</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box" style="margin-top:.8rem">
+      <span class="lbl">They all read themselves aloud</span>
+      <p>Signed in to your account, science questions carry speaker icons on the passage, the question
+      and the answer choices &mdash; confirmed at Levels B, D, E and F. So reading level is not what
+      decides these. What decides them is <b>how complicated the answering is</b> and
+      <b>whether a miss punishes them</b>: a skill wanting <i>N correct in a row</i> resets to zero on
+      one wrong answer, while <i>4 of 5</i> and the token gates do not.</p>
+    </div>
+    <div class="box warn" style="margin-top:.8rem">
+      <span class="lbl">Do not go looking for friction on IXL</span>
+      <p>Friction does not exist there &mdash; IXL&rsquo;s own search returns nothing for the word. Nor does
+      anything ask a student to back a claim with their own data. Friction, claim-and-evidence and
+      reading their own table are what this lab is for, and no amount of IXL will cover them.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><h2>After they finish</h2><span class="cap">teacher dashboard</span></div>
+    <ul class="tight">
+      <li><b>Standards &amp; Skills</b> ranks the skills for this lesson. Re-teach from the skill at
+      the bottom, not from a feeling.</li>
+      <li><b>Question by Question</b> shows who picked what, with the answer choices behind each miss.
+      That list is where the misses on the understanding checks show up, question by question.</li>
+      <li><b>No written explanations arrive any more.</b> The three picks that build the explanation are
+      scored like every other question, on the first pick.</li>
+      <li><b>The day gates are logged.</b> Which button a student pressed at the End of Day 1 and End of
+      Day 2 screens is saved in that student&rsquo;s session log. Whether the dashboard shows that log was not
+      checked for this plan.</li>
+      <li><b>Time on task</b> pauses when the page is hidden, so the elapsed figure is real work, not a
+      device left open.</li>
+    </ul>
+  </section>
+
+  <p class="src">
+    <b>Sources.</b> Driving question, learning objectives, I-can statements, Week&nbsp;1 vocabulary with
+    Spanish cognates, and all four misconceptions are from the district <i>Q1 Science Unit Plan</i>
+    (K&ndash;6 Science Curriculum, SY 2025&ndash;2026). Lesson title, day count and NGSS codes are from the
+    <i>Q1 Scope &amp; Sequence</i>. Student performance figures are from the <i>Grade 3 Spring 2026 SBAC</i>
+    roster reports. Expected lab averages are computed from the simulation, not from a district document.
+    The three-day split, the run counts, the helper lines and the screen wording are read from the lesson
+    site&rsquo;s own files as of 10/10/2026. The understanding checks, the 27 questions, the &ldquo;I can&rdquo;
+    page and the listening word counts are read from the site&rsquo;s files as of 10/11/2026.
+  </p>
+
+  <p class="foot">Lesson plan generated for Mr. O &middot; Room A205 &middot; Tisdale Elementary</p>
+</div>
+</body>
+</html>

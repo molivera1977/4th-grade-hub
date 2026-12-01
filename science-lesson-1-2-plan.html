@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson Plan &mdash; Energy and Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#F3F1EA; --surface:#FBFAF5; --surface-2:#FFFFFF;
+  --ink:#23252C; --ink-soft:#565A64; --ink-faint:#74777F;
+  --line:#E4DFD3; --line-soft:#EEEAE0;
+  --brand:#2E7D6B; --on-brand:#FFFFFF;
+  --warn:#8A5A00; --alert:#A8432A;
+  --shadow:0 1px 2px rgba(35,37,44,.04), 0 6px 20px rgba(35,37,44,.05);
+  --maxw:980px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+    --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#8F8D84;
+    --line:#3A392F; --line-soft:#312F27;
+    --brand:#6FC0AC; --on-brand:#0C2520;
+    --warn:#D6A94F; --alert:#E08A70;
+    --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+  --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#8F8D84;
+  --line:#3A392F; --line-soft:#312F27;
+  --brand:#6FC0AC; --on-brand:#0C2520;
+  --warn:#D6A94F; --alert:#E08A70;
+  --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--ground); color:var(--ink); font-family:"Public Sans",system-ui,sans-serif; font-size:16px; line-height:1.55;}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:clamp(1.4rem,4vw,3.2rem) clamp(1.1rem,4vw,2rem) 4rem;}
+h1,h2,h3,h4{font-family:"Fraunces","Georgia",serif; font-weight:500; text-wrap:balance; margin:0;}
+a{color:var(--brand); text-decoration:none;}
+a:hover{text-decoration:underline; text-underline-offset:3px;}
+:focus-visible{outline:2px solid var(--brand); outline-offset:2px; border-radius:4px;}
+
+.back{font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.06em; margin-bottom:1.2rem; display:inline-block;}
+.mast{border-bottom:1px solid var(--line); padding-bottom:1.4rem; margin-bottom:1.6rem;}
+.mast .kicker{display:flex; align-items:center; gap:.6rem; color:var(--brand); font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase;}
+.mast .kicker .dot{width:6px; height:6px; border-radius:50%; background:var(--brand);}
+.mast h1{font-size:clamp(2rem,5.5vw,3.1rem); line-height:1.04; margin:.45rem 0 .25rem; letter-spacing:-.01em;}
+.mast .sub{font-size:1.02rem; color:var(--ink-soft); max-width:64ch;}
+.mast .meta{display:flex; flex-wrap:wrap; gap:.5rem .9rem; margin-top:1rem; font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-faint);}
+.mast .meta b{color:var(--ink-soft); font-weight:500;}
+
+section{margin-bottom:2.4rem;}
+.shead{display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:1rem; padding-bottom:.55rem; border-bottom:1px solid var(--line);}
+.shead h2{font-size:1.5rem;}
+.shead .cap{color:var(--ink-faint); font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;}
+
+.glance{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:.7rem;}
+.g{background:var(--surface-2); border:1px solid var(--line); border-radius:13px; padding:.85rem 1rem;}
+.g .k{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.11em; text-transform:uppercase; color:var(--ink-faint); display:block; margin-bottom:.25rem;}
+.g .v{font-size:.98rem; font-weight:500; line-height:1.4;}
+
+.seq{border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow); background:var(--surface-2);}
+.step{display:flex; gap:1rem; padding:.95rem 1.15rem; border-bottom:1px solid var(--line-soft);}
+.step:last-child{border-bottom:none;}
+.step .t{flex:none; width:4.6rem; font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--brand); font-weight:500; padding-top:.2rem;}
+.step .b{flex:1; min-width:0;}
+.step .b h4{font-family:"Public Sans",sans-serif; font-weight:600; font-size:.98rem; margin-bottom:.2rem;}
+.step .b p{margin:0; font-size:.9rem; color:var(--ink-soft);}
+.step .b .say{display:block; margin-top:.35rem; padding-left:.7rem; border-left:2px solid var(--line); font-style:italic; color:var(--ink);}
+.step.release{background:color-mix(in srgb,var(--brand) 9%,var(--surface-2));}
+
+table.d{width:100%; border-collapse:collapse; font-size:.92rem; margin-top:.3rem;}
+table.d th, table.d td{border:1px solid var(--line); padding:.45rem .7rem; text-align:left;}
+table.d th{background:var(--surface); font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-faint); font-weight:500;}
+table.d td.n{text-align:right; font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums;}
+.tablewrap{overflow-x:auto;}
+
+.box{border:1px solid var(--line); border-radius:13px; padding:.9rem 1.1rem; background:var(--surface-2); margin-bottom:.7rem;}
+.box.warn{background:color-mix(in srgb,var(--warn) 11%,var(--surface)); border-color:color-mix(in srgb,var(--warn) 35%,transparent);}
+.box.alert{background:color-mix(in srgb,var(--alert) 10%,var(--surface)); border-color:color-mix(in srgb,var(--alert) 32%,transparent);}
+.box .lbl{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); display:block; margin-bottom:.3rem;}
+.box.warn .lbl{color:var(--warn);} .box.alert .lbl{color:var(--alert);}
+.box p{margin:0; font-size:.92rem; color:var(--ink-soft);} .box p b{color:var(--ink);}
+ul.tight{margin:.35rem 0 0; padding-left:1.15rem; font-size:.92rem; color:var(--ink-soft);}
+ul.tight li{margin-bottom:.3rem;} ul.tight li b{color:var(--ink);}
+
+.misc{display:grid; grid-template-columns:1fr 1fr; gap:.7rem;}
+.misc .m{border:1px solid var(--line); border-radius:13px; padding:.85rem 1rem; background:var(--surface-2);}
+.misc .m .n{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint);}
+.misc .m p{margin:.25rem 0 0; font-size:.9rem; color:var(--ink-soft);}
+.misc .m .fix{margin-top:.4rem; font-size:.88rem; color:var(--ink);}
+.misc .m .fix b{color:var(--brand);}
+
+.src{font-size:.86rem; color:var(--ink-faint); line-height:1.6;}
+.foot{margin-top:2.4rem; padding-top:1rem; border-top:1px solid var(--line); font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--ink-faint);}
+
+@media (max-width:640px){ .misc{grid-template-columns:1fr;} .step{flex-direction:column; gap:.3rem;} .step .t{width:auto;} }
+@media print{
+  body{background:#fff; color:#000; font-size:11pt;}
+  .wrap{max-width:none; padding:0;}
+  .back, .foot{display:none;}
+  section{break-inside:auto; margin-bottom:1.1rem;}
+  .shead{break-after:avoid;}
+  .step, .box, .g, .misc .m, table.d tr, ul.tight li{break-inside:avoid;}
+  .seq, .box, .g, .misc .m{box-shadow:none;}
+  @page{size:letter portrait; margin:.55in;}
+}
+</style>
+<body>
+<div class="wrap">
+
+  <a class="back" href="grade4-science.html">&larr; Science</a>
+
+  <header class="mast">
+    <div class="kicker"><span class="dot"></span> Lesson plan &middot; Quarter 1 &middot; Unit 1</div>
+    <h1>1.2 Energy and Motion</h1>
+    <p class="sub">A short teacher-led start each day, then the lesson site: pages a student listens to,
+    with two or three scored questions right after each part. <b>Three science sessions</b>. There is
+    <b>no test and no data table</b> in this lesson, because the district&rsquo;s lesson has none. The
+    science is grade level; the delivery is pitched at this class.</p>
+    <div class="meta">
+      <span><b>NGSS</b> 4-PS3-1</span>
+      <span><b>Unit</b> Motion: Car Crashes</span>
+      <span><b>Sessions</b> 3 (the district&rsquo;s adjusted guide gives 4 to 6)</span>
+      <span><b>Source</b> Adjusted Scope &amp; Sequence, Unit Plan and Pacing Calendar, SciTime 2&ndash;3/wk, 2026&ndash;27</span>
+      <span><b>Matches the site as of</b> 10/12/2026, version b7a40cb</span>
+    </div>
+  </header>
+
+  <div class="box warn">
+    <span class="lbl">Read this first</span>
+    <p><b>The site is online</b> since 10/14 at <a href="https://mroteacher.com/science-energy-and-motion/">mroteacher.com/science-energy-and-motion/</a>, with a card on the Class Portal. This plan describes the site as
+    built on 10/12/2026. <b>Nothing here has been timed</b> on a Chromebook or with a student, and
+    Thursday&rsquo;s period is assumed to be 35 minutes.</p>
+  </div>
+
+  <div class="box">
+    <span class="lbl">Where this comes from</span>
+    <p>The district&rsquo;s shortened guide for science two or three times a week: the adjusted Scope
+    &amp; Sequence, the adjusted Unit Plan, the Quarter 1 Pacing Calendar and the Do Now / Exit Ticket
+    sheet, all read 10/12 from the Science Warehouse page. The activities are Discovery
+    Education&rsquo;s Concept 1.2, read in your Techbook. Which activities to keep comes from the
+    district&rsquo;s day-by-day calendar for this lesson (last year&rsquo;s; this year&rsquo;s gives
+    dates and no activity list). Where a district document contradicts this plan,
+    <b>the district document wins</b>.</p>
+  </div>
+
+  <section>
+    <div class="shead"><h2>At a glance</h2><span class="cap">before the bell</span></div>
+    <div class="glance">
+      <div class="g"><span class="k">Big question &middot; the district&rsquo;s Do Now</span><span class="v">How do moving objects get energy?</span></div>
+      <div class="g"><span class="k">The district&rsquo;s Exit Ticket</span><span class="v">Describe the ways you can measure the energy of something moving fast.</span></div>
+      <div class="g"><span class="k">You need</span><span class="v">Projector for the deck, with sound: the three video clips play on the slides &middot; one device per student, <b>the same device all three days</b> &middot; sound on</span></div>
+      <div class="g"><span class="k">For your demos</span><span class="v">A chair (Day 1) &middot; two balls the same size and a block or a thick book (Day 3)</span></div>
+      <div class="g"><span class="k">Built to fit</span><span class="v">Thursday 10/15, 35 min &middot; Friday 10/16, 35 min &middot; Monday 10/19, 49 min</span></div>
+      <div class="g"><span class="k">Students produce</span><span class="v">39 scored questions, asked two or three at a time &middot; no writing</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><h2>The three days</h2><span class="cap">Day 1 carries the most listening</span></div>
+    <div class="tablewrap">
+      <table class="d">
+        <thead><tr><th>Day</th><th>District days</th><th>You show first</th><th>On the site</th><th>Listening</th><th>Questions</th></tr></thead>
+        <tbody>
+          <tr><td><b>Day 1</b><br>Thu 10/15</td><td>1&ndash;2</td>
+              <td>The roller coaster clip (35 seconds) &middot; a short energy walk &middot; pushing a chair</td>
+              <td>The opening pages &middot; Meet the roller coaster &middot; six words (three new)</td>
+              <td class="n">1,130 words</td><td class="n">10</td></tr>
+          <tr><td><b>Day 2</b><br>Fri 10/16</td><td>2&ndash;4</td>
+              <td>Everyone rubs their hands &middot; two conservation of energy clips (47 seconds each)</td>
+              <td>High and low &middot; Energy is never lost &middot; Kinds of energy &middot; Heat moves (cooking noodles)</td>
+              <td class="n">940 words</td><td class="n">11</td></tr>
+          <tr><td><b>Day 3</b><br>Mon 10/19</td><td>5&ndash;8</td>
+              <td>Gas and food as fuel &middot; two balls rolled into a block, one slow and one fast</td>
+              <td>Fuel &middot; Sort &middot; Both kinds &middot; How much energy &middot; Bump &middot; the exit ticket &middot; the end screen</td>
+              <td class="n">622 words</td><td class="n">18</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="tight" style="margin-top:.8rem">
+      <li><b>Each day opens on the site with a page that begins &ldquo;Mr. O just showed you&hellip;&rdquo;</b>
+      and names what you did. So devices stay closed until you have done those things. If you do
+      something different, tell me and the page changes to match.</li>
+      <li><b>Day 1 and Day 2 end at a stop.</b> The screen says &ldquo;Ask Mr. O if you should go on.&rdquo;
+      The answer both days is &ldquo;Mr. O said stop here for today&rdquo;. Nothing locks the other button,
+      so watch the fast finishers.</li>
+      <li><b>Day 3 ends at the end screen</b> with the score out of 39 and the questions to look at again.</li>
+      <li><b>The site saves each student&rsquo;s place</b> on that device. A student who does not finish
+      a day picks up at the same page or question next time.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="shead"><h2>Listen, then Next</h2><span class="cap">how every page works</span></div>
+    <ul class="tight">
+      <li><b>One part is open at a time.</b> The student presses <b>Listen</b> and hears the whole part.
+      Then the next part opens. <b>Next</b> shows up only when every part on the page was heard to the end.</li>
+      <li><b>Stopping the voice early does not count.</b> The part stays locked until the voice finishes.</li>
+      <li><b>Nothing speaks by itself.</b> Twenty-two devices will not start talking at once.</li>
+      <li><b>Every question has a speaker</b> that reads the question and the four choices.</li>
+      <li><b>A wrong answer gets one more try.</b> The wrong choice is taken away. After the second pick
+      the site shows the answer and says why. The point rides on the first pick.</li>
+      <li><b>Stuck? Tap here</b> is on every working screen: what to do on this page, and every word of
+      the lesson with a picture.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="shead"><h2>Understanding checks</h2><span class="cap">39 scored questions &middot; two or three at a time</span></div>
+    <div class="tablewrap">
+      <table class="d">
+        <thead><tr><th>Day</th><th>Right after</th><th>Questions</th><th>What they ask</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="1"><b>1</b></td><td>What we just talked about</td><td class="n">3</td><td>What makes things move or change &middot; when the roller coaster went fastest &middot; a thing that uses energy</td></tr>
+          <tr><td><b>1</b></td><td>Meet the roller coaster</td><td class="n">2</td><td>Stored energy at the top &middot; stored energy changes into moving energy</td></tr>
+          <tr><td><b>1</b></td><td>Here is the plan</td><td class="n">2</td><td>What you learn today &middot; what you do after each part</td></tr>
+          <tr><td><b>1</b></td><td>The three new words</td><td class="n">3</td><td>Potential energy &middot; kinetic energy &middot; work</td></tr>
+          <tr><td><b>2</b></td><td>High and low</td><td class="n">3</td><td>The tallest slide has the most potential energy &middot; gravity pulls the ball down &middot; the tall slide gives more speed</td></tr>
+          <tr><td><b>2</b></td><td>Energy is never lost</td><td class="n">3</td><td>Rubbing hands: kinetic to thermal &middot; where the ball&rsquo;s energy went &middot; a rolling ball gives energy to a still ball</td></tr>
+          <tr><td><b>2</b></td><td>Kinds of energy</td><td class="n">3</td><td>Chemical energy in a battery &middot; a flashlight changes chemical energy to light &middot; a rubber band held back</td></tr>
+          <tr><td><b>2</b></td><td>Heat moves</td><td class="n">2</td><td>Which gets hot first &middot; stove, pan, water, noodles</td></tr>
+          <tr><td><b>3</b></td><td>Fuel</td><td class="n">2</td><td>What an engine does with the energy in gas &middot; how food is like gas</td></tr>
+          <tr><td><b>3</b></td><td>Sort</td><td class="n">3</td><td>A parked car on a hill &middot; a car rolling down &middot; a battery on a shelf</td></tr>
+          <tr><td><b>3</b></td><td>Both kinds</td><td class="n">3</td><td>A sled at the top of a hill &middot; a skater mid-jump &middot; when a skater has the most kinetic energy</td></tr>
+          <tr><td><b>3</b></td><td>How much energy</td><td class="n">2</td><td>The fast ball has more kinetic energy &middot; the swing pushed hard goes higher</td></tr>
+          <tr><td><b>3</b></td><td>Bump</td><td class="n">3</td><td>A toy car gives energy to a block &middot; a faster toy car moves the block farther &middot; a question you can test</td></tr>
+          <tr><td><b>3</b></td><td>Exit ticket</td><td class="n">5</td><td>A way to tell how much energy (the district&rsquo;s Exit Ticket, as a pick) &middot; the roller coaster &middot; two toy cars bump &middot; conservation of energy &middot; the big question</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src" style="margin-top:.7rem">Day 1 has 10, Day 2 has 11, Day 3 has 18. Tell the class on
+    Day 1: &ldquo;After each part you answer two or three questions about that part. The questions are
+    part of the lesson, not a test.&rdquo;</p>
+  </section>
+
+  <section>
+    <div class="shead"><h2>Day 1 &mdash; the teach sequence</h2><span class="cap">Thursday &middot; 35 min &middot; ~12 min, then release</span></div>
+    <div class="seq">
+      <div class="step"><div class="t">0&ndash;2 min</div><div class="b">
+        <h4>Do Now &mdash; the big question</h4>
+        <p>Deck slide 2. Read the question twice: <b>How do moving objects get energy?</b> Turn-and-talk
+        for 45 seconds, then take three answers on the board. Correct nothing. This is the
+        district&rsquo;s Do Now for the lesson.</p>
+      </div></div>
+      <div class="step"><div class="t">2&ndash;5 min</div><div class="b">
+        <h4>The roller coaster video</h4>
+        <p>Slide 3. <b>The clip is on the slide: click the picture to play.</b> It is 35 seconds, cut from
+        Discovery Education&rsquo;s <a href="https://app.discoveryeducation.com/learn/player/1b868aac-cce6-42d6-ace8-14b1d29ff844">&ldquo;Roller Coaster&rdquo;</a>
+        (8:35), from 0:28 to 1:03: the cars on the track, the slow climb up the first hill, the riders going
+        down fast. Play the clip twice. Ask: when did the roller coaster go slowly? When did the roller
+        coaster go the fastest?</p>
+        <span class="say">The site asks this exact thing in its first check, so say the answer out loud: slowly up the hill, very fast down the hill.</span>
+      </div></div>
+      <div class="step"><div class="t">5&ndash;9 min</div><div class="b">
+        <h4>The energy walk</h4>
+        <p>Slide 4. Three minutes, eyes only, from their seats or one lap of the room: find things that
+        use energy. Take answers. Make sure these four are said, because the site names them: <b>the
+        lights, the clock, the pencil sharpener, your body</b>. This is the district&rsquo;s Activity 3,
+        shortened from 20 minutes.</p>
+      </div></div>
+      <div class="step"><div class="t">9&ndash;11 min</div><div class="b">
+        <h4>Push a chair</h4>
+        <p>Slide 5. Push a chair across the floor. Say: &ldquo;I used energy to move the chair.&rdquo;
+        Then the one sentence for the board, to leave up all three days.</p>
+        <span class="say">On the board: &ldquo;Energy is what makes things move or change.&rdquo;</span>
+      </div></div>
+      <div class="step"><div class="t">11&ndash;12 min</div><div class="b">
+        <h4>Three new words, and how the screen works</h4>
+        <p>Slides 6 and 7. Say each new word and have the class say the word back: <b>potential
+        energy</b>, <b>kinetic energy</b>, <b>work</b>. No teaching yet: the site teaches each word on
+        its own page. Then: press Listen, hear the whole part, answer two or three questions after
+        each part. This lesson takes three days.</p>
+      </div></div>
+      <div class="step release"><div class="t">12 min +</div><div class="b">
+        <h4>Release &mdash; hand out the link</h4>
+        <p>Slide 8. In order on the site: pick a name (right after the cover, since 11/11, so your
+        dashboard sees each student from the first page), the big question, why you should care, what we
+        just talked about (3 questions), Meet the roller coaster (2 questions), the plan (2 questions), the
+        three &ldquo;I can&rdquo; lines, six words (three are reminders, three are new), the word
+        check (3 questions), then the End of Day 1 screen.</p>
+        <span class="say">At the End of Day 1 screen the answer for everyone is &ldquo;Mr. O said stop here for today&rdquo;.</span>
+      </div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><h2>Day 2 &mdash; the teach sequence</h2><span class="cap">Friday &middot; 35 min &middot; ~8 min, then release</span></div>
+    <div class="seq">
+      <div class="step"><div class="t">0&ndash;2 min</div><div class="b">
+        <h4>Look back</h4>
+        <p>Slide 9. Two questions to the room. A roller coaster car sits still at the top of the hill:
+        what kind of energy? (Stored energy. The science name is potential energy.) The car rolls down:
+        what kind now? (Moving energy. Kinetic energy.)</p>
+      </div></div>
+      <div class="step"><div class="t">2&ndash;4 min</div><div class="b">
+        <h4>Everyone rubs their hands</h4>
+        <p>Slide 10. Ten seconds, fast. &ldquo;What do you feel?&rdquo; Warm. &ldquo;Your hands were
+        moving. Now your hands are warm. The warm is heat, and heat is a kind of energy.&rdquo; This is
+        how Discovery opens Activity 8.</p>
+      </div></div>
+      <div class="step"><div class="t">4&ndash;7 min</div><div class="b">
+        <h4>The conservation of energy video</h4>
+        <p>Slide 11. <b>Two clips are on the slide: click a picture to play.</b> Each is 47 seconds, cut from
+        Discovery Education&rsquo;s <a href="https://app.discoveryeducation.com/learn/player/034aa1d3-edec-451a-8877-09327659ebdd">&ldquo;Law of Conservation of Energy&rdquo;</a>
+        (2:20). Clip 1 is the rule and a lamp. Clip 2 is water behind a dam: potential energy changes to
+        kinetic energy. The middle of the video, about the sun, is left out. The slide also links
+        <a href="https://app.discoveryeducation.com/learn/player/30ada3a6-250b-4dbc-82a6-1ddb53ad991e">&ldquo;Types of Energy&rdquo;</a> (3:45) as an extra.
+        Before pressing play, give them the thing to listen for.</p>
+        <span class="say">On the board: &ldquo;Energy does not go away. Energy changes.&rdquo;</span>
+      </div></div>
+      <div class="step"><div class="t">7&ndash;8 min</div><div class="b">
+        <h4>Today on the site</h4>
+        <p>Four parts, each with its questions: high and low, energy is never lost, kinds of energy,
+        and how heat moves when you cook noodles.</p>
+      </div></div>
+      <div class="step release"><div class="t">8 min +</div><div class="b">
+        <h4>Release</h4>
+        <p>Slide 12. Students open the lesson, pick their name and press <b>Pick up where I left
+        off</b>. They land on the End of Day 1 screen and press &ldquo;Mr. O said I can start Day 2&rdquo;.
+        Then: what Mr. O just showed, High and low (3 questions), Energy is never lost (3), Kinds of
+        energy (3), Heat moves (2), and the End of Day 2 screen.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><h2>Day 3 &mdash; the teach sequence</h2><span class="cap">Monday &middot; 49 min &middot; ~10 min, then release, then a 5-minute close</span></div>
+    <div class="seq">
+      <div class="step"><div class="t">0&ndash;2 min</div><div class="b">
+        <h4>Look back</h4>
+        <p>Slide 13. &ldquo;A ball falls and stops on the floor. Is the energy gone?&rdquo; No. The energy
+        changed into sound and heat. Have the class say the rule: energy is never made and never lost.</p>
+      </div></div>
+      <div class="step"><div class="t">2&ndash;5 min</div><div class="b">
+        <h4>Fuel: gas for a car, food for you</h4>
+        <p>Slide 14. &ldquo;What does a car need to go?&rdquo; Gas. &ldquo;What do you need to run at
+        recess?&rdquo; Food. Both are fuel: a thing with energy stored inside. The science name for that
+        stored energy is chemical energy. This is the district&rsquo;s Activity 12.</p>
+      </div></div>
+      <div class="step"><div class="t">5&ndash;9 min</div><div class="b">
+        <h4>Two balls and a block</h4>
+        <p>Slide 15. Put a block or a thick book on the floor. Ask for a prediction first: which ball
+        moves the block farther, the slow ball or the fast ball? Roll one ball slowly into the block.
+        Mark where the block stops. Reset. Roll the same ball fast. Mark again.</p>
+        <span class="say">Say: &ldquo;The fast ball had more energy. The fast ball gave more energy to the block.&rdquo; The site&rsquo;s Day 3 page names this demo: one ball slowly, one ball fast, and the fast ball moved the block farther.</span>
+      </div></div>
+      <div class="step"><div class="t">9&ndash;10 min</div><div class="b">
+        <h4>Today on the site</h4>
+        <p>Five short parts, then the last five questions. This is the last day.</p>
+      </div></div>
+      <div class="step release"><div class="t">10 min +</div><div class="b">
+        <h4>Release</h4>
+        <p>Slide 16. Pick up where I left off, then &ldquo;Mr. O said I can start Day 3&rdquo;. Then:
+        Fuel (2 questions), Sort (3), Both kinds (3), How much energy (2), Bump (3), the exit ticket (5)
+        and the end screen.</p>
+      </div></div>
+      <div class="step"><div class="t">last 5 min</div><div class="b">
+        <h4>Close &mdash; the district&rsquo;s Exit Ticket, out loud</h4>
+        <p>Slide 17. <b>Describe the ways you can measure the energy of something moving fast.</b> Take
+        three answers. The site taught three: look at the speed, look at how high the object goes, look
+        at what the object does to another object.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><h2>The time budget</h2><span class="cap">estimates &middot; not yet timed with the class</span></div>
+    <div class="tablewrap">
+      <table class="d">
+        <thead><tr><th>Day</th><th>Period</th><th>You teach</th><th>Devices on</th><th>Locked listening</th><th>Questions</th><th>Total</th><th>Left over</th></tr></thead>
+        <tbody>
+          <tr><td><b>Day 1</b> Thu</td><td class="n">35</td><td class="n">12</td><td class="n">3</td><td class="n">~7</td><td class="n" style="white-space:nowrap">~10 to 15</td><td class="n" style="white-space:nowrap">~32 to 37</td><td class="n">3 left, to 2 over</td></tr>
+          <tr><td><b>Day 2</b> Fri</td><td class="n">35</td><td class="n">8</td><td class="n">3</td><td class="n">~6</td><td class="n" style="white-space:nowrap">~11 to 17</td><td class="n" style="white-space:nowrap">~28 to 34</td><td class="n">~1 to 7</td></tr>
+          <tr><td><b>Day 3</b> Mon</td><td class="n">49</td><td class="n">10 + 5</td><td class="n">3</td><td class="n">~4</td><td class="n" style="white-space:nowrap">~18 to 27</td><td class="n" style="white-space:nowrap">~40 to 49</td><td class="n">~0 to 9</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="tight" style="margin-top:.8rem">
+      <li><b>All numbers are minutes. Every number with a ~ is an estimate.</b> None has been timed on
+      a Chromebook or with a student.</li>
+      <li><b>Locked listening</b> is the site&rsquo;s own word count (1,130, 940 and 622 words) at 170
+      words a minute, the pace of the Mac voice. A Chromebook voice may be slower or faster.</li>
+      <li><b>Questions</b> assumes one to one and a half minutes each, read aloud, with the explanation
+      that follows the answer.</li>
+      <li><b>Day 1 is the one that can run over.</b> If the period is short, show less of the video.
+      A student who has not reached the End of Day 1 screen picks up at the same place on Friday.</li>
+      <li><b>If Monday runs long,</b> the Bump part is the one to skip: Lesson 1.4 covers collisions in
+      full. If you add IXL on Monday, the same part can go.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="shead"><h2>Misconceptions to watch for</h2><span class="cap">from Discovery and the adjusted Unit Plan</span></div>
+    <div class="misc">
+      <div class="m"><span class="n">Energy disappears</span>
+        <p>&ldquo;The ball stopped, so the energy is gone.&rdquo; The district&rsquo;s quarter test uses
+        &ldquo;the energy disappears&rdquo; as a wrong choice.</p>
+        <p class="fix"><b>Say:</b> energy is never lost. The energy changed, or moved to another object.</p></div>
+      <div class="m"><span class="n">Only falling things have stored energy</span>
+        <p>A ball in the middle of a high shelf has the same potential energy as a ball at the edge.</p>
+        <p class="fix"><b>Say:</b> high up means stored energy, whether or not the object is about to fall.</p></div>
+      <div class="m"><span class="n">Energy means pep</span>
+        <p>Students use &ldquo;energy&rdquo; for being lively or tired.</p>
+        <p class="fix"><b>Say:</b> in science, energy is what makes things move or change.</p></div>
+      <div class="m"><span class="n">Force and energy are the same word</span>
+        <p>The adjusted Unit Plan names this one. Lesson 1.1 was about force.</p>
+        <p class="fix"><b>Say:</b> a force is a push or a pull. Energy is what an object has.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><h2>How this lines up with the district</h2><span class="cap">the shortened guide, read 10/12</span></div>
+    <div class="tablewrap">
+      <table class="d">
+        <thead><tr><th>The guide says</th><th>This lesson</th></tr></thead>
+        <tbody>
+          <tr><td>Lesson 1.2 runs September 14 to 25</td><td>October 15, 16 and 19. Science started late.</td></tr>
+          <tr><td>4 to 6 sessions (Unit Plan) or 6 to 7 (Scope &amp; Sequence), 20 to 30 minutes each: 80 to 180 minutes</td><td>3 sessions, 119 minutes. Your ruling: three days each for 1.2, 1.3 and 1.4.</td></tr>
+          <tr><td>Do Now: How do moving objects get energy?</td><td>The big question on the cover, and your first two minutes on Day 1</td></tr>
+          <tr><td>Exit Ticket: Describe the ways you can measure the energy of something moving fast</td><td>Day 3: taught on &ldquo;How much energy&rdquo;, asked as the first exit question, and asked out loud in your close</td></tr>
+          <tr><td>Progress measure: Student Edition pages 58&ndash;59 (how heat moves to cook noodles)</td><td>Day 2, &ldquo;Heat moves&rdquo;: taught on one page, then two questions</td></tr>
+          <tr><td>Progress measure: the Discovery summative</td><td>Not given. Your ruling.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tablewrap" style="margin-top:.8rem">
+      <table class="d">
+        <thead><tr><th>Discovery activity (the district keeps 1&ndash;13, 17, 18)</th><th>Where the activity is</th></tr></thead>
+        <tbody>
+          <tr><td>1 &middot; The big question</td><td>Day 1, you and the cover</td></tr>
+          <tr><td>2 &middot; Roller coaster video</td><td>Day 1, you show part. The roller coaster is the site&rsquo;s running example.</td></tr>
+          <tr><td>3 &middot; Energy in the Classroom walk</td><td>Day 1, you, shortened to about 3 minutes</td></tr>
+          <tr><td>4 &middot; Define energy; order the noodles pictures</td><td>Energy defined on Day 1. Noodles on Day 2.</td></tr>
+          <tr><td>5 &middot; Kinetic and potential energy; the acrobats</td><td>Day 1 words. Day 2 &ldquo;High and low&rdquo;, with two slides and a shelf in place of the acrobats.</td></tr>
+          <tr><td>6 &middot; Energy Basics video; the chair push</td><td>Chair push on Day 1. <b>Video left out.</b></td></tr>
+          <tr><td>7 and 8 &middot; Conservation of energy, text and video</td><td>Day 2: you rub hands and show the video; the site has &ldquo;Energy is never lost&rdquo;</td></tr>
+          <tr><td>9 &middot; Forms of potential and kinetic energy</td><td>Day 2 &ldquo;Kinds of energy&rdquo;, cut to three kinds of stored energy and two changes</td></tr>
+          <tr><td>10 &middot; Types of Energy video</td><td><b>Left out.</b> 3:45, yours to add on Day 2 if there is time.</td></tr>
+          <tr><td>11 &middot; Forms of Energy interactive</td><td><b>Left out.</b> It runs inside Discovery, not on the site.</td></tr>
+          <tr><td>12 &middot; Energy Transformation in Engines</td><td>Day 3 &ldquo;Fuel&rdquo;</td></tr>
+          <tr><td>13 &middot; Sort six situations</td><td>Day 3 &ldquo;Sort&rdquo;: three of the six. <b>Three left out</b> (the sun shining, the ground cooling, a battery lighting a bulb).</td></tr>
+          <tr><td>17 &middot; Winter sports</td><td>Day 3 &ldquo;Both kinds&rdquo;</td></tr>
+          <tr><td>18 &middot; Review</td><td>Day 3 exit ticket, 5 questions</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box" style="margin-top:.8rem">
+      <span class="lbl">Added, not in the district&rsquo;s lesson</span>
+      <p><b>Day 3 &ldquo;Bump&rdquo;</b>: when two objects bump, energy moves from one to the other. One page
+      and three questions. It is there because the district&rsquo;s quarter test asks about it more
+      than anything else. Lesson 1.4 is the full lesson on collisions. Say the word and the part comes out.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><h2>The district&rsquo;s quarter test</h2><span class="cap">Grade 4 MP #1 &middot; Car Crashes &middot; read 10/12, not submitted</span></div>
+    <div class="tablewrap">
+      <table class="d">
+        <thead><tr><th>What the test asks</th><th>Where this lesson gets students ready</th></tr></thead>
+        <tbody>
+          <tr><td>Two cars bump: what happens to the energy</td><td>Day 2 &ldquo;Energy is never lost&rdquo; &middot; Day 3 &ldquo;Bump&rdquo; &middot; exit question</td></tr>
+          <tr><td>A toy car hits a block and the block moves</td><td>Your Day 3 demo &middot; Day 3 &ldquo;How much energy&rdquo; and &ldquo;Bump&rdquo;</td></tr>
+          <tr><td>A swing pushed gently and a swing pushed hard</td><td>Day 3 &ldquo;How much energy&rdquo;, the same example</td></tr>
+          <tr><td>Which question would help you learn about collisions</td><td>Day 3 &ldquo;Bump&rdquo;: a question you can test</td></tr>
+          <tr><td>A light ball and a heavy ball, same push</td><td>Not in this lesson. Lesson 1.1 (the car and the truck).</td></tr>
+          <tr><td>A race car&rsquo;s shape</td><td>Not in this lesson.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src" style="margin-top:.7rem">The guide sets the test for the week of November 2 to 6. None
+    of the six questions asks for the words potential or kinetic.</p>
+  </section>
+
+  <section>
+    <div class="shead"><h2>Reaching this class</h2><span class="cap">Grade 3 SBAC, Spring 2026</span></div>
+    <p class="src" style="margin:0 0 .8rem">17 of 22 students are at <b>Level 1 in ELA</b>. Reading is
+    the binding constraint, not the science. The site is built around that; these are the moves that
+    are yours.</p>
+    <ul class="tight">
+      <li><b>Point out the Listen button and the speaker button before they start.</b> Listen is on every
+      page. The speaker is on every question and reads the answer choices too.</li>
+      <li><b>Nobody types.</b> Every answer is a pick.</li>
+      <li><b>Two names for one idea.</b> The site teaches &ldquo;stored energy&rdquo; and &ldquo;moving
+      energy&rdquo; first, with the roller coaster, then gives the science names. Use the plain name and
+      the science name together when you talk: &ldquo;stored energy, potential energy&rdquo;.</li>
+      <li><b>Leaving the page loses nothing, on the same device.</b> Pull-outs and absences resume where
+      they stopped.</li>
+      <li><b>When a student needs your PIN on the name page.</b> Saved work is never cleared by one tap.
+      Starting over, starting on a device that holds another student&rsquo;s saved work, and doing a
+      finished lesson again all ask for the teacher PIN.</li>
+      <li><b>A student who was absent on Day 1</b> meets &ldquo;Mr. O just showed you three things&rdquo;
+      without having seen them. Give that student the roller coaster, the energy walk and the chair in
+      one minute before the device opens.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="shead"><h2>IXL to add</h2><span class="cap">not checked for this lesson</span></div>
+    <div class="box warn">
+      <span class="lbl">One skill is known, the rest are not looked up</span>
+      <p><b>8TM &middot; Level F &middot; C.4 &middot; How are speed and energy related?</b> was opened and
+      checked on 10/8 for Lesson 1.1. It fits Day 3 of this lesson. It has six answer options and a
+      two-blank sentence, so it is hard reading. I have not searched your IXL account for skills on
+      potential and kinetic energy, kinds of energy or heat. Ask and I will.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="shead"><h2>After they finish</h2><span class="cap">teacher dashboard</span></div>
+    <div class="box">
+      <span class="lbl">Connected 10/14</span>
+      <p>This lesson is <b>on the teacher dashboard</b> as &ldquo;Science 1.2 &mdash; Energy and Motion&rdquo;.
+      Every student&rsquo;s row shows the score and which questions were missed. The skills panel uses all
+      39 questions (E01 to E39), made from the lesson&rsquo;s own files.</p>
+    </div>
+  </section>
+
+  <p class="src">
+    <b>Sources.</b> Dates, session counts, the Do Now, the Exit Ticket, the progress measures and the
+    &ldquo;I can&rdquo; lines are from the district&rsquo;s <i>Adjusted Scope &amp; Sequence</i>,
+    <i>Adjusted Unit Plan</i>, <i>Gr. 4 Pacing Calendar &ndash; Qtr 1</i> and <i>Do Now / Exit Ticket</i>
+    documents (SciTime 2&ndash;3/wk, 2026&ndash;27), read 10/12/2026. The activity list is from Discovery
+    Education Science Techbook, Grade 4, Concept 1.2, read 10/12; which activities the district keeps is
+    from its 2024&ndash;25 day-by-day pacing calendar. The quarter test is the district&rsquo;s Microsoft
+    Form &ldquo;Grade 4 MP #1 &ndash; Car Crashes&rdquo;. Question counts, page names and listening word
+    counts are read from the lesson site&rsquo;s own files and its QA run as of 10/12/2026. Student
+    performance figures are from the Grade 3 Spring 2026 SBAC roster reports.
+  </p>
+
+  <p class="foot">Lesson plan generated for Mr. O &middot; Room A205 &middot; Tisdale Elementary</p>
+</div>
+</body>
+</html>
